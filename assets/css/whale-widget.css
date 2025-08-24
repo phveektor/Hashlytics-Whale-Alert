@@ -1,0 +1,102 @@
+/* Hashlytics Whale Widget Styles */
+.hashlytics-whale-widget {
+    background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%);
+    border-radius: 16px;
+    padding: 18px 24px;
+    box-shadow: 0 2px 12px rgba(30,60,114,0.15);
+    color: #fff;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+.whale-ticker-container {
+    overflow: hidden;
+    height: 60px;
+    position: relative;
+}
+.whale-ticker {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    animation: scroll-whale 60s linear infinite;
+    will-change: transform;
+}
+.whale-ticker:hover {
+    animation-play-state: paused;
+}
+@keyframes scroll-whale {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+.whale-transaction {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 32px;
+    padding: 8px 16px;
+    background: rgba(30,60,114,0.35);
+    border-radius: 10px;
+    color: #fff;
+    font-size: 1rem;
+    box-shadow: 0 1px 6px rgba(30,60,114,0.10);
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+}
+.whale-tx-inflow {
+    border-left: 4px solid #e74c3c;
+    box-shadow: 0 2px 8px rgba(231,76,60,0.15);
+}
+.whale-tx-outflow {
+    border-left: 4px solid #1abc9c;
+    box-shadow: 0 2px 8px rgba(26,188,156,0.15);
+}
+.whale-tx-transfer {
+    border-left: 4px solid #f1c40f;
+    box-shadow: 0 2px 8px rgba(241,196,15,0.15);
+}
+.whale-tx-amount {
+    font-weight: bold;
+    color: #fff;
+    margin-right: 10px;
+}
+.whale-tx-usd {
+    color: #7ed6df;
+    font-weight: 600;
+    margin-right: 10px;
+}
+.whale-tx-direction {
+    color: #dfe4ea;
+    font-size: 0.95em;
+    margin-right: 10px;
+}
+.whale-tx-time {
+    color: #b2bec3;
+    font-size: 0.85em;
+    opacity: 0.8;
+    margin-right: 8px;
+}
+.whale-tx-type {
+    margin-right: 8px;
+}
+@media (max-width: 768px) {
+    .hashlytics-whale-widget {
+        padding: 10px 8px;
+        font-size: 0.95em;
+    }
+    .whale-transaction {
+        font-size: 0.90em;
+        min-width: 120px;
+        margin-right: 16px;
+        padding: 6px 8px;
+    }
+    .whale-tx-direction {
+        display: none;
+    }
+}
+@media (prefers-color-scheme: dark) {
+    .hashlytics-whale-widget {
+        background: linear-gradient(90deg, #232526 0%, #414345 100%);
+        color: #fff;
+    }
+    .whale-transaction {
+        background: rgba(35,37,38,0.35);
+        color: #fff;
+    }
+}
